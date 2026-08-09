@@ -1,0 +1,10 @@
+﻿import type { ComponentType } from "react";
+import { useState } from "react";
+import { Sidebar } from "./components/layout/Sidebar";
+import { Topbar } from "./components/layout/Topbar";
+import { DashboardPage } from "./pages/DashboardPage";
+import { CalendarPage, CoursesPage, GradesPage, LibraryPage, MessagesPage, TasksPage } from "./pages/AcademyPages";
+import type { PageId } from "./types/navigation";
+import "./App.css";
+const pages:Record<PageId,ComponentType>={home:DashboardPage,courses:CoursesPage,calendar:CalendarPage,tasks:TasksPage,grades:GradesPage,library:LibraryPage,messages:MessagesPage};
+function App(){const[open,setOpen]=useState(false);const[activePage,setActivePage]=useState<PageId>("home");const ActivePage=pages[activePage];function navigate(page:PageId){setActivePage(page);setOpen(false);window.scrollTo({top:0,behavior:"smooth"})}return <div className="app-shell"><Sidebar activePage={activePage} isOpen={open} onClose={()=>setOpen(false)} onNavigate={navigate}/><div className="app-main"><Topbar onMenuClick={()=>setOpen(true)}/><ActivePage/></div></div>};export default App;
